@@ -1,141 +1,66 @@
 <p align="center"><img src="images/01.png" alt="outlook"></p>
 <div align="center" style="margin-top: 0;">
-   <h1>Outlook Generator</h1>
-   <p>Dont Skid 👀</p>
+   <h1>OutlookGen</h1>
+   <p>Outlook signup smoke test (CloakBrowser + Playwright)</p>
 </div>
 <em><h5 align="center">(Programming Language - Python 3)</h5></em>
-<p align="center">
-<a href="#"><img alt="OutlookGen forks" src="https://img.shields.io/github/forks/MatrixTM/OutlookGen?style=for-the-badge"></a>
-<a href="#"><img alt="Repo stars" src="https://img.shields.io/github/stars/MatrixTM/OutlookGen?style=for-the-badge&color=yellow"></a>
-<a href="#"><img alt="OutlookGen License" src="https://img.shields.io/github/license/MatrixTM/OutlookGen?color=orange&style=for-the-badge"></a>
-<a href="https://github.com/MatrixTM/OutlookGen/issues"><img alt="issues" src="https://img.shields.io/github/issues/MatrixTM/OutlookGen?color=purple&style=for-the-badge"></a>
-<p align="center"><img src="https://views.whatilearened.today/views/github/MatrixTM/OutlookGen.svg" width="80px" height="28px" alt="View"></p>
 
 ---
 
-<p align="center"><img src="images/02.png" width="570" alt="outlook"></p>
+## Overview
 
-## 📝 Document
+This project runs a **single-run, observable smoke test** against the Outlook/Hotmail signup page using [CloakBrowser](https://github.com/CloakHQ/CloakBrowser) (Playwright-compatible API).
 
-### Use Http proxies
-### Before Run [Check Here](#config_doc)
+It is **not** a batch account generator. By default (`stop_before_submit: true`) it fills the pre-submit form steps and stops before entering security verification or account creation.
 
+## Install
 
-**Install Requirements**
-
-```
+```shell
 pip3 install -r requirements.txt
 ```
 
-**Install Chrome Driver**
+On first run, CloakBrowser downloads its Chromium binary automatically (~200MB).
 
-##### Windows
-
-[//]: # (###### Alos You Can Watch [This Video]&#40;https://youtube.com&#41;)
-
-- Go [Here](https://chromedriver.chromium.org/downloads) And Download chromedriver Windows Version
-- Put chromedriver.exe into Script folder
-
-##### Linux
-
-*Run This Command*
-
-```shell script
-sudo apt install chromium-chromedriver
-```
-
-- Go [Here](https://chromedriver.chromium.org/downloads) And Download chromedriver Linux Version
-- Put chromedriver into Script folder
-
-##### Fresh Google Colab
-
-*Run This Commands*
-
-### Install
+Optional pre-download:
 
 ```shell
-!apt update && apt install chromium-chromedriver && git clone https://github.com/MatrixTM/OutlookGen.git eGen && cd eGen/ && pip3 install -r requirements.txt
+python3 -m cloakbrowser install
 ```
 
-### Run
+### License (optional)
+
+- **Free tier:** no License Key required — `launch()` works out of the box.
+- **Pro (latest binary):** set `CLOAKBROWSER_LICENSE_KEY` in the environment, or run `python3 -m cloakbrowser login`.
+
+## Run
 
 ```shell
-!cd eGen/ && python3 main.py
+python3 main.py
 ```
 
----
-<div id="config_doc">
+Default behavior: headed browser, fills signup form through birth date, then stops without clicking the post-birth submit button.
 
-## ⚙️ Config Document
+## Config
 
-| Name              | Description                                                      |
-|-------------------|------------------------------------------------------------------|
-| Prefix            | Log Prefix (Default: &beGen&5>> )                                |
-| ProxyFile         | proxy file path (Default: proxy.txt)                             |
-| OutputFile        | output file path (Default: account.txt)                          |
-| Timer             | Generate Timer (Default: true)                                   |
-| ProxyCheckTimeout | Checking Proxy Timeout (Default: 2)                              |
-| providers         | Captcha Providers (Default: anycaptcha/twocaptcha)               |
-| api_key           | Your Api Key (Default: )                                         |
-| site_key          | outlook site key (Default: B7D8911C-5CC8-A9A3-35B0-554ACEE604DA) |
-| Domain            | Email Domain (Default: @hotmail.com/@outlook.com)                |
-| minBirthDate      | Minimum BirthDate (Default: 1980)                                |
-| maxBirthDate      | Maximum BirthDate (Default: 1999)                                |
-| PasswordLength    | Password Length (Default: 10)                                    |
-| FirstNameLength   | First Name Length (Default: 5)                                   |
-| LastNameLength    | Last Name Length (Default: 5)                                    |
-| DriverArguments   | driver argument list (Default: ...)                              |
+See [`config.json`](config.json). Key fields:
 
-</div>
+| Section | Field | Description |
+|---------|-------|-------------|
+| Common | Prefix | Log prefix |
+| Common | Timer | Show elapsed time |
+| Browser | headless | `false` (default) for visible browser |
+| Browser | timeout_ms | Playwright default timeout (ms) |
+| Browser | locale | Browser locale, e.g. `en-US` |
+| Browser | stop_before_submit | Default `true` — stop after birth fields, before final submit |
+| Browser | screenshot_on_failure | Default `false` |
+| EmailInfo | Domain | `@outlook.com` or `@hotmail.com` |
+| EmailInfo | Country | Optional; empty = do not touch Country field |
+| EmailInfo | *Length / minBirthDate / maxBirthDate | Test data generation only |
 
-#### Change this configs
+Full spec: [`docs/PRD.md`](docs/PRD.md) and [`docs/reform-plan-cloakbrowser-migration.md`](docs/reform-plan-cloakbrowser-migration.md).
 
-- providers
-- api_key
-- Domain
+## Security
 
-**`config.json` Example**
-
-```json
-{
-  "Common": {
-    "Prefix": "&beGen&5>> ",
-    "ProxyFile": "proxy.txt",
-    "OutputFile": "account.txt",
-    "Timer": true,
-    "ProxyCheckTimeout": 2
-  },
-  "Captcha": {
-    "providers": "anycaptcha",
-    "api_key": "0dv3a5b276b347bxxxx12a6x8a9m862",
-    "site_key": "B7D8911C-5CC8-A9A3-35B0-554ACEE604DA"
-  },
-  "EmailInfo": {
-    "Domain": "@outlook.com",
-    "minBirthDate": 1980,
-    "maxBirthDate": 1999,
-    "PasswordLength": 10,
-    "FirstNameLength": 5,
-    "LastNameLength": 5
-  },
-  "DriverArguments": [
-    "--disable-logging",
-    "--disable-login-animations",
-    "--disable-notifications",
-    "--incognito",
-    "--ignore-certificate-errors",
-    "--disable-blink-features=AutomationControlled",
-    "--disable-gpu",
-    "--headless",
-    "--no-sandbox"
-  ]
-}
-```
-
-## Need a Cheap Server? 
-
-<a href="https://pfcloud.io/aff.php?aff=80"><img src="https://github.com/user-attachments/assets/172b3543-982b-450e-937d-3c4f84764a4f" width="728" alt="pfcloud"></a>
-#### You can buy an 10Gbps cheap server from [PFcloud Hosting](https://pfcloud.io/aff.php?aff=80) with crypto (100% anonymous).
-
-
-
+- Passwords, tokens, and credentials are never printed or written to disk.
+- If security verification (captcha) appears when `stop_before_submit` is `false`, automation stops and prompts for manual handling.
+- Historical `account.txt` credentials should be treated as **leaked** and rotated.
