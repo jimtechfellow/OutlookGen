@@ -1,0 +1,4 @@
+{
+  "name": "OutlookGen default",
+  "install": "pip3 install -r requirements.txt && bash .cursor/install-chromedriver.sh"
+}
