@@ -1,34 +1,22 @@
 {
   "Common": {
     "Prefix": "&beGen&5>> ",
-    "ProxyFile": "proxy.txt",
-    "OutputFile": "account.txt",
-    "Timer": true,
-    "ProxyCheckTimeout": 2
+    "Timer": true
   },
-  "Captcha": {
-    "providers": "anycaptcha/twocaptcha",
-    "api_key": "",
-    "site_key": ""
+  "Browser": {
+    "headless": false,
+    "timeout_ms": 30000,
+    "locale": "en-US",
+    "stop_before_submit": true,
+    "screenshot_on_failure": false
   },
   "EmailInfo": {
-    "Domain": "@hotmail.com/@outlook.com",
+    "Domain": "@outlook.com",
+    "Country": "",
     "minBirthDate": 1980,
     "maxBirthDate": 1999,
     "PasswordLength": 10,
     "FirstNameLength": 5,
     "LastNameLength": 5
-  },
-  "DriverArguments": [
-    "--disable-logging",
-    "--disable-login-animations",
-    "--disable-notifications",
-    "--incognito",
-    "--ignore-certificate-errors",
-    "--disable-blink-features=AutomationControlled",
-    "--disable-gpu",
-    "--headless",
-    "--no-sandbox",
-    "--lang=en"
-  ]
+  }
 }

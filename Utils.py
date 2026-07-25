@@ -23,10 +23,6 @@ class Utils:
             if not rnd[0:string_length][:1].isdigit():
                 return rnd[0:string_length]
 
-    @staticmethod
-    def logger(email: str, password: str):
-        open('accounts.txt', 'a+').write(f'{email}:{password}\n')
-
     def eGen(self):
         while True:
             try:
